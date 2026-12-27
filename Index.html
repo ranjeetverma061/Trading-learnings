@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learnings &amp; Theory — Trading Knowledge Base &amp; Mind Maps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f3f5f4;
+      color: #0f172a;
+      overflow-x: clip;
+      width: 100%;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Gap Theory SVG Styles */
+    .gt-wick-up { stroke: #16a34a; stroke-width: 2.5; stroke-linecap: round; }
+    .gt-wick-down { stroke: #dc2626; stroke-width: 2.5; stroke-linecap: round; }
+    .gt-wick-neutral { stroke: #64748b; stroke-width: 2.5; stroke-linecap: round; }
+    .gt-body-up { fill: #16a34a; }
+    .gt-body-down { fill: #dc2626; }
+    .gt-body-neutral { fill: #64748b; }
+    .gt-level { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .gt-gapzone { fill: #e0e7ff; opacity: .85; }
+    .gt-orbzone { fill: none; stroke: #6366f1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .gt-arrow-up { stroke: #16a34a; stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .gt-arrow-down { stroke: #dc2626; stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .gt-lbl { font-family: 'Inter', system-ui, sans-serif; font-size: 10.5px; fill: #64748b; }
+    .gt-lbl-strong { font-family: 'Inter', system-ui, sans-serif; font-size: 10.5px; font-weight: 700; fill: #475569; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 27-Inch Widescreen Monitor (QHD 2560x1440 & 4K) Scaling */
+    @media (min-width: 1920px) {
+      html { font-size: 17px; }
+    }
+  </style>
+</head>
+<body class="text-slate-900 min-h-screen antialiased">
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- Full-Width Frozen Top Heading & Filter Bar -->
+  <div id="frozenTopHeader" class="sticky top-0 z-30 w-full bg-[#f3f5f4]/95 backdrop-blur-md border-b border-slate-200/70 px-2 sm:px-3 pt-2 pb-2 shadow-2xs">
+    <div class="w-full space-y-2">
+      <div class="rounded-2xl bg-gradient-to-r from-[#0f3d22] via-[#14532D] to-[#166534] text-white px-4 sm:px-5 py-3 shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">Learnings &amp; Theory</h1>
+            <p class="text-xs text-emerald-100/90">Personal Trading Knowledge Base, Mind Maps &amp; Price Action Playbooks</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+          <button id="openAddLearningBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-white text-[#14532D] hover:bg-emerald-50 transition inline-flex items-center gap-1 cursor-pointer shadow-xs">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Add Learning / Theory</span>
+          </button>
+          <button id="topExportNotesBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-amber-200 transition inline-flex items-center gap-1 cursor-pointer" title="Export your custom notes backup">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Backup Notes</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Frozen Heading Filters Strip (Auto-synced with all section headings) -->
+      <nav aria-label="Frozen Heading Filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-500 shrink-0 pr-1">
+          <i data-lucide="filter" class="w-3.5 h-3.5 text-[#14532D]"></i>
+          <span>Filter:</span>
+        </span>
+        <div id="headingFilterBar" class="flex items-center gap-1.5 shrink-0"></div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="w-full px-2 sm:px-3 pb-10 pt-2.5 space-y-4">
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1 (TOP FEATURED): THE GAMBLER (2014) STICKER MIND MAP           -->
+    <!-- ===================================================================== -->
+    <section data-lsection="gambler-mindmap" data-filter-label="The Gambler (2014)" class="space-y-3">
+      <div id="gamblerModuleCard" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden flex flex-col">
+        <div class="px-5 py-3.5 border-b border-slate-200/80 bg-gradient-to-r from-amber-50/70 via-white to-emerald-50/60 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-200 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider">Featured Mind Map</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">THE GAMBLER (2014): Full Movie Summary &amp; Trading Mastery Blueprint</h3>
+              <p class="text-xs text-slate-500">Bilateral interactive mind map with 33 die-cut stickers, movie plot &amp; ego traps (left) + 4 trading mastery pillars (right)</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-embed-fs="gamblerModuleCard" class="embed-fs-btn px-3.5 py-1.5 rounded-full bg-[#14532D] hover:bg-[#166534] text-white text-xs font-semibold transition inline-flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              <span>Fullscreen</span>
+            </button>
+          </div>
+        </div>
+        <iframe id="gamblerEmbedFrame" title="THE GAMBLER (2014) Interactive Sticker Mind Map" class="w-full border-0 bg-[#f8fafc]" style="height: clamp(640px, 83vh, 1180px);"></iframe>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: GAP THEORY – TRADING NOTES (28/11/2024)                      -->
+    <!-- ===================================================================== -->
+    <section data-lsection="gap-theory" data-filter-label="Gap Theory" class="space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Gap Theory – Trading Notes</h3>
+            <p class="text-xs text-slate-500">28 / 11 / 2024 &nbsp;·&nbsp; Previous Day Candle vs. Opening Gap</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#14532D] text-xs font-semibold self-start sm:self-auto">Core Price Action Theory</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="py-3.5 px-4 text-center w-[15%] border-r border-slate-700">Prev. Day Candle</th>
+                <th class="py-3.5 px-4 w-[28%] border-r border-slate-700">Gap Up</th>
+                <th class="py-3.5 px-4 w-[28%] border-r border-slate-700">Gap Down</th>
+                <th class="py-3.5 px-4 w-[29%]">Flat Opening</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-white">
+                <td class="py-4 px-4 text-center font-bold text-slate-900 text-sm sm:text-base border-r border-slate-200 align-middle">Doji</td>
+                <td class="py-4 px-4 align-top border-r border-slate-200 leading-relaxed text-slate-700">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 mb-1.5">BUY</span>
+                  <div class="font-bold text-slate-900 mb-1">Big Gap Up</div>
+                  Plan for a trending market (same rule in reverse) → <strong>Buy</strong>.
+                </td>
+                <td class="py-4 px-4 align-top border-r border-slate-200 leading-relaxed text-slate-700">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 mb-1.5">SELL</span>
+                  <div class="font-bold text-slate-900 mb-1">Big Gap Down (&gt; 400 Sensex pts)</div>
+                  Plan for a trending market → <strong>Sell</strong>.
+                </td>
+                <td class="py-4 px-4 align-top leading-relaxed text-slate-700">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 mb-1.5">BOTH</span>
+                  <div class="font-bold text-slate-900 mb-1">Flat / No Gap</div>
+                  Not specified → <strong>Buy above ORB high / Sell below ORB low</strong> (wait for breakout).
+                </td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="py-4 px-4 text-center font-bold text-slate-900 text-sm sm:text-base border-r border-slate-200 align-middle">Bearish</td>
+                <td class="py-4 px-4 align-top border-r border-slate-200 leading-relaxed text-slate-700">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 mb-1.5">BUY</span>
+                  <div class="font-bold text-slate-900 mb-1">Gap Up above 50% of P.D.C.</div>
+                  Plan for <strong>buying</strong> — strong reversal / heavy buying possible.
+                </td>
+                <td class="py-4 px-4 align-top border-r border-slate-200 leading-relaxed text-slate-700">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 mb-1.5">BUY</span>
+                  <div class="font-bold text-slate-900 mb-1">Big Gap Down</div>
+                  Plan for a <strong>buying reversal</strong> — existing sellers likely to book profits.
+                </td>
+                <td class="py-4 px-4 align-top leading-relaxed text-slate-700">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 mb-1.5">SELL</span>
+                  <div class="font-bold text-slate-900 mb-1">Flat / No Gap</div>
+                  Plan for <strong>selling</strong> — trend continuation.
+                </td>
+              </tr>
+              <tr class="bg-white">
+                <td class="py-4 px-4 text-center font-bold text-slate-900 text-sm sm:text-base border-r border-slate-200 align-middle">Bullish</td>
+                <td class="py-4 px-4 align-top border-r border-slate-200 leading-relaxed text-slate-700">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 mb-1.5">SELL</span>
+                  <div class="font-bold text-slate-900 mb-1">Gap Up</div>
+                  Plan for <strong>selling</strong> — market may be exhausted; traders likely to book profits.
+                </td>
+                <td class="py-4 px-4 align-top border-r border-slate-200 leading-relaxed text-slate-700">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 mb-1.5">SELL</span>
+                  <div class="font-bold text-slate-900 mb-1">Big Gap Down (&gt; 50% of P.D.C.)</div>
+                  Plan for <strong>reversal / selling</strong>.
+                </td>
+                <td class="py-4 px-4 align-top leading-relaxed text-slate-700">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 mb-1.5">BUY</span>
+                  <div class="font-bold text-slate-900 mb-1">Flat Open</div>
+                  Plan for previous trend continuation → <strong>Buying</strong>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Visual Examples -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Visual Examples</h3>
+            <p class="text-xs text-slate-500">Each chart shows the <strong>previous day candle</strong> (left) and <strong>today's candle</strong> (right). The shaded band is the gap zone.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-[11px] text-slate-600">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#16a34a] inline-block"></span> Bullish</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#dc2626] inline-block"></span> Bearish</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#64748b] inline-block"></span> Doji</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#e0e7ff] border border-dashed border-indigo-500 inline-block"></span> Gap zone</span>
+            <span>— — 50% / prev close</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5 gap-4">
+          <!-- 1. DOJI + BIG GAP UP -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs flex flex-col">
+            <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold uppercase">Doji</span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase">Big Gap Up</span>
+            </div>
+            <svg viewBox="0 0 280 215" class="w-full h-auto bg-white" role="img" aria-label="Doji with big gap up">
+              <rect x="40" y="75" width="150" height="15" class="gt-gapzone"/>
+              <line x1="70" y1="90" x2="70" y2="140" class="gt-wick-neutral"/>
+              <rect x="60" y="113" width="20" height="4" class="gt-body-neutral"/>
+              <line x1="30" y1="115" x2="240" y2="115" class="gt-level"/>
+              <line x1="150" y1="32" x2="150" y2="75" class="gt-wick-up"/>
+              <rect x="140" y="40" width="20" height="28" class="gt-body-up"/>
+              <path d="M225 125 L225 50" class="gt-arrow-up"/>
+              <polygon points="225,38 217,56 233,56" fill="#16a34a"/>
+              <text x="70" y="200" class="gt-lbl" text-anchor="middle">Prev (Doji)</text>
+              <text x="150" y="200" class="gt-lbl" text-anchor="middle">Today</text>
+            </svg>
+            <div class="px-4 py-3 border-t border-slate-100 text-xs text-slate-700 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-[#16a34a] text-white font-bold text-[10px] mr-1.5">BUY</span>
+              Trending market expected — trade in the direction of the gap.
+            </div>
+          </div>
+
+          <!-- 2. DOJI + BIG GAP DOWN -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs flex flex-col">
+            <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold uppercase">Doji</span>
+              <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[11px] font-bold uppercase">Big Gap Down</span>
+            </div>
+            <svg viewBox="0 0 280 215" class="w-full h-auto bg-white" role="img" aria-label="Doji with big gap down">
+              <rect x="40" y="110" width="150" height="30" class="gt-gapzone"/>
+              <line x1="70" y1="60" x2="70" y2="110" class="gt-wick-neutral"/>
+              <rect x="60" y="83" width="20" height="4" class="gt-body-neutral"/>
+              <line x1="30" y1="85" x2="240" y2="85" class="gt-level"/>
+              <line x1="150" y1="140" x2="150" y2="185" class="gt-wick-down"/>
+              <rect x="140" y="150" width="20" height="25" class="gt-body-down"/>
+              <path d="M225 55 L225 130" class="gt-arrow-down"/>
+              <polygon points="225,142 217,124 233,124" fill="#dc2626"/>
+              <text x="70" y="200" class="gt-lbl" text-anchor="middle">Prev (Doji)</text>
+              <text x="150" y="200" class="gt-lbl" text-anchor="middle">Today</text>
+            </svg>
+            <div class="px-4 py-3 border-t border-slate-100 text-xs text-slate-700 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-[#dc2626] text-white font-bold text-[10px] mr-1.5">SELL</span>
+              Trending market expected — trade in the direction of the gap.
+            </div>
+          </div>
+
+          <!-- 3. DOJI + FLAT -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs flex flex-col">
+            <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold uppercase">Doji</span>
+              <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Flat Opening</span>
+            </div>
+            <svg viewBox="0 0 280 215" class="w-full h-auto bg-white" role="img" aria-label="Doji with flat opening and ORB">
+              <line x1="70" y1="85" x2="70" y2="135" class="gt-wick-neutral"/>
+              <rect x="60" y="108" width="20" height="4" class="gt-body-neutral"/>
+              <line x1="30" y1="110" x2="240" y2="110" class="gt-level"/>
+              <rect x="120" y="88" width="60" height="50" class="gt-orbzone"/>
+              <line x1="150" y1="92" x2="150" y2="135" class="gt-wick-neutral"/>
+              <rect x="140" y="105" width="20" height="14" class="gt-body-neutral"/>
+              <path d="M225 130 L225 70" class="gt-arrow-up"/>
+              <polygon points="225,58 217,76 233,76" fill="#16a34a"/>
+              <text x="150" y="158" class="gt-lbl" text-anchor="middle">ORB range</text>
+              <text x="70" y="200" class="gt-lbl" text-anchor="middle">Prev (Doji)</text>
+              <text x="150" y="200" class="gt-lbl" text-anchor="middle">Today</text>
+            </svg>
+            <div class="px-4 py-3 border-t border-slate-100 text-xs text-slate-700 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-indigo-600 text-white font-bold text-[10px] mr-1.5">BOTH</span>
+              No direction given — <strong>buy above ORB high</strong>, <strong>sell below ORB low</strong>.
+            </div>
+          </div>
+
+          <!-- 4. BEARISH + GAP UP ABOVE 50% -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs flex flex-col">
+            <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold uppercase">Bearish</span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase">Gap Up &gt; 50%</span>
+            </div>
+            <svg viewBox="0 0 280 215" class="w-full h-auto bg-white" role="img" aria-label="Bearish candle with gap up above 50 percent">
+              <line x1="70" y1="65" x2="70" y2="140" class="gt-wick-down"/>
+              <rect x="60" y="75" width="20" height="55" class="gt-body-down"/>
+              <line x1="30" y1="103" x2="240" y2="103" class="gt-level"/>
+              <text x="32" y="99" class="gt-lbl-strong">50%</text>
+              <rect x="40" y="70" width="150" height="5" class="gt-gapzone" opacity=".6"/>
+              <line x1="150" y1="28" x2="150" y2="70" class="gt-wick-up"/>
+              <rect x="140" y="35" width="20" height="25" class="gt-body-up"/>
+              <path d="M225 115 L225 45" class="gt-arrow-up"/>
+              <polygon points="225,33 217,51 233,51" fill="#16a34a"/>
+              <text x="70" y="200" class="gt-lbl" text-anchor="middle">Prev (Bearish)</text>
+              <text x="150" y="200" class="gt-lbl" text-anchor="middle">Today</text>
+            </svg>
+            <div class="px-4 py-3 border-t border-slate-100 text-xs text-slate-700 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-[#16a34a] text-white font-bold text-[10px] mr-1.5">BUY</span>
+              Strong reversal — sellers trapped, heavy buying can follow.
+            </div>
+          </div>
+
+          <!-- 5. BEARISH + BIG GAP DOWN -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs flex flex-col">
+            <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold uppercase">Bearish</span>
+              <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[11px] font-bold uppercase">Big Gap Down</span>
+            </div>
+            <svg viewBox="0 0 280 215" class="w-full h-auto bg-white" role="img" aria-label="Bearish candle with big gap down and buying reversal">
+              <line x1="70" y1="65" x2="70" y2="140" class="gt-wick-down"/>
+              <rect x="60" y="75" width="20" height="55" class="gt-body-down"/>
+              <line x1="30" y1="130" x2="240" y2="130" class="gt-level"/>
+              <rect x="40" y="130" width="150" height="40" class="gt-gapzone"/>
+              <line x1="150" y1="140" x2="150" y2="175" class="gt-wick-up"/>
+              <rect x="140" y="145" width="20" height="25" class="gt-body-up"/>
+              <path d="M225 180 L225 110" class="gt-arrow-up"/>
+              <polygon points="225,98 217,116 233,116" fill="#16a34a"/>
+              <text x="70" y="200" class="gt-lbl" text-anchor="middle">Prev (Bearish)</text>
+              <text x="150" y="200" class="gt-lbl" text-anchor="middle">Today</text>
+            </svg>
+            <div class="px-4 py-3 border-t border-slate-100 text-xs text-slate-700 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-[#16a34a] text-white font-bold text-[10px] mr-1.5">BUY</span>
+              Buying reversal — existing sellers likely to book profits.
+            </div>
+          </div>
+
+          <!-- 6. BEARISH + FLAT -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs flex flex-col">
+            <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold uppercase">Bearish</span>
+              <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Flat Opening</span>
+            </div>
+            <svg viewBox="0 0 280 215" class="w-full h-auto bg-white" role="img" aria-label="Bearish candle with flat opening and continuation">
+              <line x1="70" y1="65" x2="70" y2="140" class="gt-wick-down"/>
+              <rect x="60" y="75" width="20" height="55" class="gt-body-down"/>
+              <line x1="30" y1="130" x2="240" y2="130" class="gt-level"/>
+              <line x1="150" y1="118" x2="150" y2="170" class="gt-wick-down"/>
+              <rect x="140" y="125" width="20" height="35" class="gt-body-down"/>
+              <path d="M225 60 L225 140" class="gt-arrow-down"/>
+              <polygon points="225,152 217,134 233,134" fill="#dc2626"/>
+              <text x="70" y="200" class="gt-lbl" text-anchor="middle">Prev (Bearish)</text>
+              <text x="150" y="200" class="gt-lbl" text-anchor="middle">Today</text>
+            </svg>
+            <div class="px-4 py-3 border-t border-slate-100 text-xs text-slate-700 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-[#dc2626] text-white font-bold text-[10px] mr-1.5">SELL</span>
+              Trend continuation — flat open keeps the bearish momentum intact.
+            </div>
+          </div>
+
+          <!-- 7. BULLISH + GAP UP -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs flex flex-col">
+            <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold uppercase">Bullish</span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase">Gap Up</span>
+            </div>
+            <svg viewBox="0 0 280 215" class="w-full h-auto bg-white" role="img" aria-label="Bullish candle with gap up and exhaustion">
+              <line x1="70" y1="65" x2="70" y2="140" class="gt-wick-up"/>
+              <rect x="60" y="75" width="20" height="55" class="gt-body-up"/>
+              <line x1="30" y1="75" x2="240" y2="75" class="gt-level"/>
+              <rect x="40" y="40" width="150" height="35" class="gt-gapzone"/>
+              <line x1="150" y1="40" x2="150" y2="85" class="gt-wick-down"/>
+              <rect x="140" y="48" width="20" height="28" class="gt-body-down"/>
+              <path d="M225 55 L225 130" class="gt-arrow-down"/>
+              <polygon points="225,142 217,124 233,124" fill="#dc2626"/>
+              <text x="70" y="200" class="gt-lbl" text-anchor="middle">Prev (Bullish)</text>
+              <text x="150" y="200" class="gt-lbl" text-anchor="middle">Today</text>
+            </svg>
+            <div class="px-4 py-3 border-t border-slate-100 text-xs text-slate-700 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-[#dc2626] text-white font-bold text-[10px] mr-1.5">SELL</span>
+              Market may be exhausted — traders likely to book profits.
+            </div>
+          </div>
+
+          <!-- 8. BULLISH + BIG GAP DOWN -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs flex flex-col">
+            <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold uppercase">Bullish</span>
+              <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[11px] font-bold uppercase">Big Gap Down</span>
+            </div>
+            <svg viewBox="0 0 280 215" class="w-full h-auto bg-white" role="img" aria-label="Bullish candle with big gap down below 50 percent">
+              <line x1="70" y1="65" x2="70" y2="140" class="gt-wick-up"/>
+              <rect x="60" y="75" width="20" height="55" class="gt-body-up"/>
+              <line x1="30" y1="103" x2="240" y2="103" class="gt-level"/>
+              <text x="32" y="99" class="gt-lbl-strong">50%</text>
+              <rect x="40" y="103" width="150" height="47" class="gt-gapzone"/>
+              <line x1="150" y1="150" x2="150" y2="188" class="gt-wick-down"/>
+              <rect x="140" y="158" width="20" height="26" class="gt-body-down"/>
+              <path d="M225 125 L225 185" class="gt-arrow-down"/>
+              <polygon points="225,196 217,178 233,178" fill="#dc2626"/>
+              <text x="70" y="200" class="gt-lbl" text-anchor="middle">Prev (Bullish)</text>
+              <text x="150" y="200" class="gt-lbl" text-anchor="middle">Today</text>
+            </svg>
+            <div class="px-4 py-3 border-t border-slate-100 text-xs text-slate-700 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-[#dc2626] text-white font-bold text-[10px] mr-1.5">SELL</span>
+              Gap below 50% of P.D.C. — reversal / selling setup.
+            </div>
+          </div>
+
+          <!-- 9. BULLISH + FLAT -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs flex flex-col">
+            <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold uppercase">Bullish</span>
+              <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Flat Opening</span>
+            </div>
+            <svg viewBox="0 0 280 215" class="w-full h-auto bg-white" role="img" aria-label="Bullish candle with flat opening and continuation">
+              <line x1="70" y1="65" x2="70" y2="140" class="gt-wick-up"/>
+              <rect x="60" y="75" width="20" height="55" class="gt-body-up"/>
+              <line x1="30" y1="75" x2="240" y2="75" class="gt-level"/>
+              <line x1="150" y1="45" x2="150" y2="90" class="gt-wick-up"/>
+              <rect x="140" y="50" width="20" height="28" class="gt-body-up"/>
+              <path d="M225 115 L225 45" class="gt-arrow-up"/>
+              <polygon points="225,33 217,51 233,51" fill="#16a34a"/>
+              <text x="70" y="200" class="gt-lbl" text-anchor="middle">Prev (Bullish)</text>
+              <text x="150" y="200" class="gt-lbl" text-anchor="middle">Today</text>
+            </svg>
+            <div class="px-4 py-3 border-t border-slate-100 text-xs text-slate-700 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-[#16a34a] text-white font-bold text-[10px] mr-1.5">BUY</span>
+              Previous trend continuation — flat open supports more buying.
+            </div>
+          </div>
+        </div>
+
+        <!-- Gap Theory Footer Callout -->
+        <div class="rounded-2xl bg-amber-50/70 border border-amber-200 px-5 py-4 text-xs text-slate-700 leading-relaxed space-y-1">
+          <div><strong class="text-slate-900">Buying entry confirmation:</strong> Price Action confirmation such as a W-pattern, ORB (Opening Range Breakout), or any positive reversal setup.</div>
+          <div class="text-slate-600"><em>Note:</em> "Big gap" sizing is as per the notes; the Doji row uses the example of &gt; 400 Sensex points for a big gap down. The Doji + Flat Opening direction was not specified — the practical ORB rule has been added. Charts are illustrative, not to scale.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: DAILY MARKET ROUTINE — INTERACTIVE STICKER MIND MAP          -->
+    <!-- ===================================================================== -->
+    <section data-lsection="daily-routine" data-filter-label="Daily Market Routine" class="space-y-3">
+      <div id="routineModuleCard" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden flex flex-col">
+        <div class="px-5 py-3.5 border-b border-slate-200/80 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Daily Market Routine — Interactive Trading Mind Map</h3>
+            <p class="text-xs text-slate-500">7-stage routine checklist with pan/zoom canvas, 4 themes, die-cut stickers &amp; daily trophy badges</p>
+          </div>
+          <button type="button" data-embed-fs="routineModuleCard" class="embed-fs-btn px-3.5 py-1.5 rounded-full bg-[#14532D] hover:bg-[#166534] text-white text-xs font-semibold transition inline-flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            <span>Fullscreen</span>
+          </button>
+        </div>
+        <iframe id="routineEmbedFrame" title="Daily Market Routine Mind Map" class="w-full border-0 bg-[#fdfbf7]" style="height: clamp(620px, 82vh, 1160px);"></iframe>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FUTURE CONTENT TEMPLATE ZONE:                                          -->
+    <!-- To add more mind maps (e.g., One Outs, Kaiji) directly into HTML later: -->
+    <!-- Copy a <section data-lsection="your-topic-id"> block right here!        -->
+    <!-- ===================================================================== -->
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4: MY SAVED LEARNINGS & NOTES (DYNAMIC FUTURE CONTENT)          -->
+    <!-- ===================================================================== -->
+    <section data-lsection="custom-notes" data-filter-label="My Saved Notes" class="space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">My Saved Learnings &amp; Notes</h3>
+          <p class="text-xs text-slate-500">Add new theories, movie/anime mindsets, chart observations, or post-market lessons anytime</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative w-52 sm:w-64">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="notesSearchInput" type="text" placeholder="Filter saved notes..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-full bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 focus:border-emerald-700" />
+          </div>
+          <button id="inlineAddLearningBtn" type="button" class="px-3.5 py-1.5 text-xs font-semibold rounded-full bg-[#14532D] text-white hover:bg-[#166534] transition inline-flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>New Note</span>
+          </button>
+        </div>
+      </div>
+      <div id="customLearningsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Add / Edit Learning & Theory Modal -->
+  <div id="learningModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-xl border border-slate-200 w-full max-w-xl max-h-[90vh] overflow-y-auto">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+        <h3 id="learningModalTitle" class="text-base font-bold text-slate-900">Add Learning / Theory</h3>
+        <button id="closeLearningModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="learningForm" class="p-5 space-y-4">
+        <input type="hidden" id="editLearningId" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="lTitle" class="block text-xs font-medium text-slate-700 mb-1">Topic / Title <span class="text-rose-500">*</span></label>
+            <input id="lTitle" type="text" required placeholder="e.g. One Outs — Asymmetric Risk-Reward" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700/20" />
+          </div>
+          <div>
+            <label for="lCategory" class="block text-xs font-medium text-slate-700 mb-1">Category</label>
+            <select id="lCategory" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
+              <option value="Psychology">Psychology</option>
+              <option value="Mind Map / Playbook">Mind Map / Playbook</option>
+              <option value="Price Action">Price Action</option>
+              <option value="Gap Theory">Gap Theory</option>
+              <option value="Setup Rule">Setup Rule</option>
+              <option value="Risk Management">Risk Management</option>
+              <option value="Market Observation">Market Observation</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="lDate" class="block text-xs font-medium text-slate-700 mb-1">Date</label>
+            <input id="lDate" type="date" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700/20" />
+          </div>
+          <div>
+            <label for="lLink" class="block text-xs font-medium text-slate-700 mb-1">Reference / Mind Map URL (Optional)</label>
+            <input id="lLink" type="url" placeholder="https://..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700/20" />
+          </div>
+        </div>
+        <div>
+          <label for="lBody" class="block text-xs font-medium text-slate-700 mb-1">Key Theory / Learning Notes <span class="text-rose-500">*</span></label>
+          <textarea id="lBody" rows="5" required placeholder="Write the setup conditions, entry confirmation, or key lesson..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700/20"></textarea>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+          <button id="cancelLearningModalBtn" type="button" class="px-4 py-2 text-xs sm:text-sm font-medium rounded-full border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 text-xs sm:text-sm font-semibold rounded-full bg-[#14532D] text-white hover:bg-[#166534] transition cursor-pointer">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- ISOLATED EMBEDDED TEMPLATE 1: THE GAMBLER (2014) STICKER MIND MAP         -->
+  <!-- ========================================================================= -->
+  <template id="tpl-gambler-mindmap">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>THE GAMBLER (2014): Full Movie Summary &amp; Trading Mastery Blueprint</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background-color: #f8fafc; color: #0f172a;
+      user-select: none; -webkit-user-select: none;
+    }
+    #viewport {
+      position: fixed; inset: 0; overflow: hidden; touch-action: none;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      cursor: grab;
+    }
+    #viewport.is-dragging { cursor: grabbing; }
+    #mindmap-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+    #connectors { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 1; }
+    #tree {
+      position: relative; z-index: 2; display: flex; flex-direction: row;
+      align-items: center; gap: 96px; padding: 90px 72px; width: max-content;
+    }
+    .side-column { display: flex; flex-direction: column; gap: 34px; }
+    .branch-row-left { display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 64px; }
+    .branch-row-right { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 64px; }
+    .subnodes-stack { display: flex; flex-direction: column; gap: 12px; }
+    .branch-card { width: 296px; border-radius: 14px; transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .branch-card:hover { transform: translateY(-2px); }
+    .subnode-card { width: 344px; border-radius: 14px; transition: box-shadow 0.2s ease, transform 0.16s ease; }
+    .connector-path { fill: none; stroke-linecap: round; transition: opacity 0.2s ease; }
+
+    /* Die-Cut Physical Planner Stickers */
+    .diecut-sticker {
+      background-color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(226, 232, 240, 0.92);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .tilt-neg { transform: rotate(-4deg); }
+    .tilt-pos { transform: rotate(4deg); }
+    .diecut-sticker:hover,
+    .branch-card:hover .diecut-sticker,
+    .subnode-card:hover .diecut-sticker,
+    #root-node:hover .diecut-sticker {
+      transform: rotate(0deg) scale(1.08);
+      box-shadow: 0 7px 15px -3px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(203, 213, 225, 0.95);
+    }
+    body.stickers-hidden .diecut-sticker { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="fixed top-2.5 left-2.5 right-2.5 z-30 pointer-events-none flex justify-center">
+    <div class="pointer-events-auto w-full bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-lg shadow-slate-900/5 rounded-[14px] px-3 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+            <h1 class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 truncate">
+              THE GAMBLER (2014): Full Movie Summary &amp; Trading Mastery Blueprint
+            </h1>
+          </div>
+          <p class="text-[10px] sm:text-[11px] font-medium text-slate-500 truncate pl-4">
+            Drag to pan &bull; Pinch or wheel to zoom &bull; Tap any branch card to expand or collapse
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-[12px] border border-slate-200/80" role="tablist" aria-label="Filter Mind Map">
+          <button type="button" data-filter="ALL" class="filter-pill px-2.5 py-1 rounded-[9px] text-[11px] font-bold transition cursor-pointer bg-slate-900 text-white shadow-xs">All (8)</button>
+          <button type="button" data-filter="MOVIE" class="filter-pill px-2.5 py-1 rounded-[9px] text-[11px] font-semibold transition cursor-pointer text-slate-700 hover:bg-amber-50 hover:text-amber-800">Movie Summary &amp; Psychology</button>
+          <button type="button" data-filter="TRADING" class="filter-pill px-2.5 py-1 rounded-[9px] text-[11px] font-semibold transition cursor-pointer text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Trading Mastery Rules</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1">
+          <button id="btnToggleStickers" type="button" aria-pressed="true" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[10px] bg-amber-50 hover:bg-amber-100/90 text-amber-900 border border-amber-200 text-[11px] font-bold transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+            <span id="stickersLabel">Stickers: On</span>
+          </button>
+          <button id="btnExpandAll" type="button" class="px-2.5 py-1.5 rounded-[10px] bg-slate-100 hover:bg-slate-200/80 text-slate-800 border border-slate-200 text-[11px] font-bold transition cursor-pointer">Expand All</button>
+          <button id="btnCollapseAll" type="button" class="px-2.5 py-1.5 rounded-[10px] bg-slate-100 hover:bg-slate-200/80 text-slate-800 border border-slate-200 text-[11px] font-bold transition cursor-pointer">Collapse All</button>
+          <button id="btnFitView" type="button" class="px-2.5 py-1.5 rounded-[10px] bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition cursor-pointer shadow-xs">Fit View</button>
+          <div class="inline-flex items-center rounded-[10px] bg-slate-100 border border-slate-200 overflow-hidden">
+            <button id="btnZoomOut" type="button" class="px-2.5 py-1.5 hover:bg-slate-200/70 text-slate-800 font-extrabold text-[11px] border-r border-slate-200 cursor-pointer">&minus;</button>
+            <span id="zoomBadge" class="px-2 py-1.5 text-[11px] font-bold text-slate-700 min-w-[3.1rem] text-center">100%</span>
+            <button id="btnZoomIn" type="button" class="px-2.5 py-1.5 hover:bg-slate-200/70 text-slate-800 font-extrabold text-[11px] border-l border-slate-200 cursor-pointer">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="viewport" role="application" aria-label="Interactive Bilateral Mind Map">
+    <div id="mindmap-world">
+      <svg id="connectors" aria-hidden="true"></svg>
+      <div id="tree">
+        <div id="leftColumn" class="side-column"></div>
+        <div id="root-node" class="relative w-[320px] rounded-[18px] bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white p-6 shadow-2xl shadow-slate-900/25 border border-amber-400/35 shrink-0">
+          <div class="diecut-sticker tilt-pos absolute -top-5 -right-5 w-[54px] h-[54px] rounded-[16px] z-10" title="Casino Chip, Candlestick & Shield Emblem">
+            <svg viewBox="0 0 48 48" class="w-11 h-11" aria-hidden="true">
+              <defs>
+                <clipPath id="rootLeftClip"><rect x="0" y="0" width="24" height="48" /></clipPath>
+                <clipPath id="rootRightClip"><rect x="24" y="0" width="24" height="48" /></clipPath>
+              </defs>
+              <g clip-path="url(#rootLeftClip)">
+                <circle cx="24" cy="24" r="19" fill="#f59e0b" />
+                <circle cx="24" cy="24" r="14" fill="#fef3c7" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3" />
+                <circle cx="24" cy="24" r="8" fill="#d97706" />
+                <text x="15" y="27" fill="#ffffff" font-size="9" font-weight="800" font-family="Inter, sans-serif">$</text>
+              </g>
+              <g clip-path="url(#rootRightClip)">
+                <rect x="24" y="5" width="19" height="38" rx="9" fill="#ecfdf5" />
+                <line x1="30" y1="13" x2="30" y2="35" stroke="#059669" stroke-width="2" stroke-linecap="round" />
+                <rect x="27.5" y="18" width="5" height="11" rx="1.5" fill="#10b981" />
+                <line x1="37" y1="10" x2="37" y2="31" stroke="#047857" stroke-width="2" stroke-linecap="round" />
+                <rect x="34.5" y="14" width="5" height="10" rx="1.5" fill="#059669" />
+              </g>
+              <path d="M24 13L32 16.5V23.5C32 29 28.5 33.2 24 35C19.5 33.2 16 29 16 23.5V16.5L24 13Z" fill="#0f172a" stroke="#ffffff" stroke-width="1.8" />
+              <path d="M21 24l2.1 2.2 4.3-4.5" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold tracking-wider uppercase mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            CINEMA &amp; TRADING PSYCHOLOGY
+          </div>
+          <h2 class="text-2xl font-extrabold tracking-tight leading-tight text-white">THE GAMBLER (2014)</h2>
+          <p class="text-xs font-medium text-slate-300 mt-2 leading-relaxed">Full Movie Summary, Deep Psychology &amp; Trading Mastery</p>
+          <div class="mt-4 pt-3 border-t border-white/10 grid grid-cols-2 gap-2 text-[10px] font-bold">
+            <div class="px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-400/20 text-amber-200 text-center">&larr; 4 Story &amp; Ego Branches</div>
+            <div class="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-400/20 text-emerald-200 text-center">4 Trading Pillars &rarr;</div>
+          </div>
+        </div>
+        <div id="rightColumn" class="side-column"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BRANCH_STICKERS = {
+      'branch-1': `<svg viewBox="0 0 40 40" class="w-8 h-8" aria-hidden="true"><rect x="4" y="6" width="32" height="32" rx="9" fill="#fffbeb" /><rect x="8" y="11" width="16" height="16" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="1.6" transform="rotate(-8 16 19)" /><circle cx="12.5" cy="15.5" r="1.5" fill="#ffffff" /><circle cx="19.5" cy="22.5" r="1.5" fill="#ffffff" /><path d="M16 11l-1.5 5 3 2.5-2 6.5" fill="none" stroke="#78350f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><rect x="21" y="21" width="12" height="4" rx="1.5" fill="#fbbf24" stroke="#b45309" stroke-width="1.2" transform="rotate(10 27 23)" /><rect x="20" y="26" width="12" height="4" rx="1.5" fill="#fde68a" stroke="#b45309" stroke-width="1.2" transform="rotate(-6 26 28)" /><path d="M31 10v6m0 0l-2.5-2.5M31 16l2.5-2.5" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>`,
+      'branch-2': `<svg viewBox="0 0 40 40" class="w-8 h-8" aria-hidden="true"><rect x="4" y="6" width="32" height="32" rx="9" fill="#fff1f2" /><circle cx="16" cy="22" r="9.5" fill="#e11d48" stroke="#881337" stroke-width="1.6" /><circle cx="16" cy="22" r="5.5" fill="#1e293b" stroke="#fda4af" stroke-width="1.4" stroke-dasharray="2.5 2" /><circle cx="16" cy="22" r="2" fill="#fbbf24" /><rect x="25" y="11" width="9" height="18" rx="2" fill="#ffffff" stroke="#be123c" stroke-width="1.6" /><path d="M28 20h6m0 0l-2-2m2 2l-2 2" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>`,
+      'branch-3': `<svg viewBox="0 0 40 40" class="w-8 h-8" aria-hidden="true"><rect x="4" y="6" width="32" height="32" rx="9" fill="#f5f3ff" /><path d="M9 12c0-1.5 13-1.5 13 0v7c0 4.5-3 7.5-6.5 8.5C12 26.5 9 23.5 9 19v-7z" fill="#fbbf24" stroke="#92400e" stroke-width="1.5" /><circle cx="13" cy="16.5" r="1.2" fill="#78350f" /><circle cx="18" cy="16.5" r="1.2" fill="#78350f" /><path d="M13 20.5c1.5 1.5 3.5 1.5 5 0" fill="none" stroke="#78350f" stroke-width="1.4" stroke-linecap="round" /><path d="M25 14l7 2.8v5.5c0 4.4-3 7.7-7 9.2-4-1.5-7-4.8-7-9.2v-5.5L25 14z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5" /><path d="M22.5 22.5l1.8 1.8 3.4-3.6" fill="none" stroke="#fde047" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>`,
+      'branch-4': `<svg viewBox="0 0 40 40" class="w-8 h-8" aria-hidden="true"><rect x="4" y="6" width="32" height="32" rx="9" fill="#eef2ff" /><path d="M12 15l3.5-4 4.5 3.5 4.5-3.5 3.5 4H12z" fill="#fbbf24" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round" /><path d="M20 11.5l-1 3.5" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round" /><path d="M19.5 18.5c-4 0-7 2.5-7 6s2.8 6 7 6V18.5z" fill="#818cf8" stroke="#3730a3" stroke-width="1.4" /><path d="M20.5 18.5c4 0 7 2.5 7 6s-2.8 6-7 6V18.5z" fill="#f43f5e" stroke="#881337" stroke-width="1.4" /></svg>`,
+      'branch-5': `<svg viewBox="0 0 40 40" class="w-8 h-8" aria-hidden="true"><rect x="4" y="6" width="32" height="32" rx="9" fill="#ecfdf5" /><circle cx="17" cy="21" r="8" fill="#d1fae5" stroke="#059669" stroke-width="1.7" /><circle cx="17" cy="21" r="2.2" fill="#047857" /><path d="M17 10.5v3M17 28.5v3M6.5 21h3M24.5 21h3" stroke="#059669" stroke-width="1.7" stroke-linecap="round" /><rect x="23" y="12" width="10" height="14" rx="2.5" fill="#ffffff" stroke="#047857" stroke-width="1.5" /><path d="M25.5 17l1.5 1.5 3-3M25.5 21.5h4.5" fill="none" stroke="#10b981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>`,
+      'branch-6': `<svg viewBox="0 0 40 40" class="w-8 h-8" aria-hidden="true"><rect x="4" y="6" width="32" height="32" rx="9" fill="#ecfeff" /><path d="M20 9l11 4.2v7.6c0 6.2-4.6 11-11 13.2-6.4-2.2-11-7-11-13.2v-7.6L20 9z" fill="#06b6d4" stroke="#0e7490" stroke-width="1.6" /><rect x="15.5" y="20" width="9" height="7" rx="2" fill="#ffffff" stroke="#155e75" stroke-width="1.4" /><path d="M17.5 20v-2.2a2.5 2.5 0 0 1 5 0V20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" /><circle cx="20" cy="23.5" r="1.1" fill="#0891b2" /></svg>`,
+      'branch-7': `<svg viewBox="0 0 40 40" class="w-8 h-8" aria-hidden="true"><rect x="4" y="6" width="32" height="32" rx="9" fill="#eff6ff" /><circle cx="20" cy="21" r="10.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" /><path d="M20 8.5v2.2M20 31.3v2.2M7.5 21h2.2M30.3 21h2.2" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" /><path d="M11.5 21.5h4l2-4.5 3.5 8.5 2.5-5.5h5" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>`,
+      'branch-8': `<svg viewBox="0 0 40 40" class="w-8 h-8" aria-hidden="true"><rect x="4" y="6" width="32" height="32" rx="9" fill="#f0fdfa" /><circle cx="16.5" cy="21" r="8.5" fill="#e11d48" stroke="#9f1239" stroke-width="1.6" /><path d="M16.5 16v5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" /><path d="M13 18.2a4.8 4.8 0 1 0 7 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" /><rect x="23" y="13" width="10" height="15" rx="2" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" /><path d="M25.5 17.5h5M25.5 21h5M25.5 24.5h3" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round" /></svg>`
+    };
+
+    const SUBNODE_STICKERS = {
+      'branch-1-0': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#fef3c7"/><path d="M9 7h10M9 21h10M10 7c0 4 4 5 4 7s-4 3-4 7M18 7c0 4-4 5-4 7s4 3 4 7" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="18.5" r="1.5" fill="#d97706"/></svg>`,
+      'branch-1-1': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#ffe4e6"/><rect x="6" y="11" width="16" height="9" rx="2" fill="#10b981" stroke="#047857" stroke-width="1.4"/><text x="11.5" y="18" fill="#ffffff" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">$</text><path d="M14 5c2.5 2.5 3.5 4.5 1.5 6.5-1.5 1.5-4 0-3-2.5C11 10.5 11.5 7.5 14 5z" fill="#f97316" stroke="#dc2626" stroke-width="1"/></svg>`,
+      'branch-1-2': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#fee2e2"/><polygon points="10,5 18,5 23,10 23,18 18,23 10,23 5,18 5,10" fill="#dc2626"/><path d="M10 14h8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+      'branch-2-0': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#ffedd5"/><circle cx="12" cy="15" r="6.5" fill="#f97316" stroke="#9a3412" stroke-width="1.4"/><path d="M6 15h12M12 9v12" stroke="#9a3412" stroke-width="1.2"/><rect x="15" y="6" width="9" height="8" rx="3" fill="#be123c"/><text x="16.2" y="12" fill="#ffffff" font-size="6.2" font-weight="800" font-family="Inter, sans-serif">&lt;7</text></svg>`,
+      'branch-2-1': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#ffe4e6"/><circle cx="12" cy="15" r="6.5" fill="#e11d48" stroke="#881337" stroke-width="1.4"/><circle cx="12" cy="15" r="2.5" fill="#fde047"/><rect x="16" y="8" width="8" height="6" rx="1.5" fill="#10b981" stroke="#065f46" stroke-width="1.2"/></svg>`,
+      'branch-2-2': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#dcfce7"/><circle cx="14" cy="14" r="8" fill="#ffffff" stroke="#e11d48" stroke-width="2"/><circle cx="14" cy="14" r="4.5" fill="#ffffff" stroke="#e11d48" stroke-width="1.8"/><circle cx="14" cy="14" r="1.8" fill="#059669"/></svg>`,
+      'branch-3-0': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#ede9fe"/><rect x="7" y="7" width="14" height="14" rx="3" fill="#6d28d9" stroke="#4c1d95" stroke-width="1.4"/><circle cx="14" cy="14" r="3.5" fill="#fde047" stroke="#ffffff" stroke-width="1.2"/></svg>`,
+      'branch-3-1': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#fce7f3"/><path d="M14 21s-6.5-4.2-6.5-8.5A3.8 3.8 0 0 1 14 10a3.8 3.8 0 0 1 6.5 2.5C20.5 16.8 14 21 14 21z" fill="#ec4899" stroke="#9d174d" stroke-width="1.3"/></svg>`,
+      'branch-3-2': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#e0e7ff"/><path d="M7 19c3-8 8-11 11-12-1 4 0 8 3 12H7z" fill="#334155" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 20h16" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      'branch-4-0': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#fef3c7"/><path d="M6 19l2.5-8 5.5 4.5 5.5-4.5 2.5 8H6z" fill="#f59e0b" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 12l-1.5 4 2 1.5-1 2.5" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+      'branch-4-1': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#eef2ff"/><polygon points="15,5 8,15 13.5,15 12.5,23 20,13 14.5,13" fill="#eab308" stroke="#a16207" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+      'branch-4-2': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#f3e8ff"/><path d="M11 7h6v3l4 8a3 3 0 0 1-2.7 4.3H9.7A3 3 0 0 1 7 18l4-8V7z" fill="#a855f7" stroke="#581c87" stroke-width="1.4"/><circle cx="13" cy="17" r="1.4" fill="#4ade80"/><circle cx="16" cy="19" r="1.1" fill="#4ade80"/></svg>`,
+      'branch-5-0': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#d1fae5"/><line x1="6" y1="9" x2="22" y2="9" stroke="#047857" stroke-width="1.5" stroke-dasharray="2 2"/><line x1="11" y1="7" x2="11" y2="21" stroke="#059669" stroke-width="1.6"/><rect x="8.8" y="10.5" width="4.4" height="7" rx="1" fill="#10b981"/><line x1="18" y1="6" x2="18" y2="19" stroke="#047857" stroke-width="1.6"/><rect x="15.8" y="8" width="4.4" height="6.5" rx="1" fill="#059669"/></svg>`,
+      'branch-5-1': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#fef3c7"/><rect x="6" y="8" width="16" height="12" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/><text x="9.5" y="17" fill="#ffffff" font-size="8.5" font-weight="800" font-family="Inter, sans-serif">#1</text></svg>`,
+      'branch-5-2': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#dcfce7"/><rect x="8" y="6" width="12" height="16" rx="2.5" fill="#ffffff" stroke="#059669" stroke-width="1.5"/><path d="M11 14l2 2 4-4.5" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      'branch-6-0': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#cffafe"/><rect x="6.5" y="6.5" width="15" height="15" rx="4" fill="#0891b2" stroke="#164e63" stroke-width="1.4"/><text x="9.5" y="16.8" fill="#ffffff" font-size="8" font-weight="800" font-family="Inter, sans-serif">1x</text></svg>`,
+      'branch-6-1': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#e0f2fe"/><rect x="8" y="13" width="12" height="9" rx="2.5" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.4"/><path d="M10.5 13v-2.5a3.5 3.5 0 0 1 7 0V13" fill="none" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="17.5" r="1.3" fill="#fde047"/></svg>`,
+      'branch-6-2': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#ccfbf1"/><polygon points="14,5 22,12 14,23 6,12" fill="#14b8a6" stroke="#115e59" stroke-width="1.4" stroke-linejoin="round"/><polyline points="6,12 14,14 22,12" fill="none" stroke="#ffffff" stroke-width="1.2"/></svg>`,
+      'branch-7-0': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#dbeafe"/><circle cx="14" cy="14" r="5.5" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="14" cy="14" r="2" fill="#ffffff"/><path d="M14 6v2.5M14 19.5V22M6 14h2.5M19.5 14H22M8.5 8.5l1.8 1.8M17.7 17.7l1.8 1.8M19.5 8.5l-1.8 1.8M10.3 17.7l-1.8 1.8" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      'branch-7-1': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#e0e7ff"/><path d="M14 7v14M9 21h10M7 11h14" stroke="#4338ca" stroke-width="1.8" stroke-linecap="round"/><path d="M7 11l-2.5 5h5L7 11zM21 11l-2.5 5h5L21 11z" fill="#818cf8" stroke="#3730a3" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+      'branch-7-2': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#dbeafe"/><path d="M14 6l8 3.2v5.5c0 4.6-3.4 8-8 9.6-4.6-1.6-8-5-8-9.6V9.2L14 6z" fill="#2563eb" stroke="#1e40af" stroke-width="1.4"/><path d="M11 14.5l2 2 4.2-4.2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      'branch-8-0': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#ffe4e6"/><circle cx="14" cy="14" r="7.5" fill="#e11d48" stroke="#881337" stroke-width="1.4"/><path d="M14 9.5v4.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><path d="M11 11.5a4.2 4.2 0 1 0 6 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      'branch-8-1': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#fef3c7"/><path d="M9 7h10v4a5 5 0 0 1-10 0V7z" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/><path d="M14 16v4M10.5 20h7" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      'branch-8-2': `<svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#ccfbf1"/><circle cx="12.5" cy="12.5" r="5" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/><path d="M16.5 16.5L21 21" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/></svg>`
+    };
+
+    const MINDMAP_DATA = [
+      {
+        id: 'branch-1', side: 'left', category: 'MOVIE', tagLabel: 'MOVIE PLOT & LESSON',
+        title: 'Act I & II: The Self-Sabotage Spiral',
+        stroke: '#d97706', badgeBg: '#fffbeb', badgeText: '#b45309', borderHex: '#fde68a', expanded: true,
+        subnodes: [
+          { title: 'The $290K Underground Debt', text: 'Literature professor Jim Bennett loses $240K to casino boss Mr. Lee and $50K to loan shark Neville Baraka on a 7-day deadline.' },
+          { title: 'The $260K Bailout Betrayal', text: 'His wealthy mother Roberta gives him $260K to clear his debt; instead of paying up, Jim goes straight to a casino and loses every dollar.' },
+          { title: 'Story Lesson: Stop Double-Downs', text: 'Never inject fresh money or increase size to recover past losses; accept a loss as closed and walk away.' }
+        ]
+      },
+      {
+        id: 'branch-2', side: 'left', category: 'MOVIE', tagLabel: 'MOVIE CLIMAX & LESSON',
+        title: 'Act III & IV: Climax & The Walk-Away',
+        stroke: '#e11d48', badgeBg: '#fff1f2', badgeText: '#be123c', borderHex: '#fecdd3', expanded: true,
+        subnodes: [
+          { title: 'The Basketball Point-Shave', text: 'Jim convinces his star student athlete Lamar to win by fewer than 7 points to generate payoff cash.' },
+          { title: 'All-In Roulette & Leaving Cash', text: 'Jim bets everything on Black (50/50), wins enough to clear all debts, leaves the extra winnings on the table, and runs to Amy.' },
+          { title: 'Story Lesson: Walk Away at Target', text: 'Never rely on 50/50 luck to survive, and once your daily target is hit, close the screen without greed.' }
+        ]
+      },
+      {
+        id: 'branch-3', side: 'left', category: 'MOVIE', tagLabel: 'CHARACTER ARCHETYPES',
+        title: 'Key Characters & Archetypes',
+        stroke: '#7c3aed', badgeBg: '#f5f3ff', badgeText: '#6d28d9', borderHex: '#ddd6fe', expanded: true,
+        subnodes: [
+          { title: 'Frank (John Goodman)', text: "Wise loan shark who lends $260K and teaches the 'Position of Strength': capital preservation equals true freedom." },
+          { title: 'Amy, Roberta & Lamar', text: 'Amy represents genuine life over thrill; Roberta and Lamar show how reckless risk endangers people around you.' },
+          { title: 'Mr. Lee & Neville Baraka', text: 'Represent the unforgiving market: when you over-leverage, the market owns your peace and control.' }
+        ]
+      },
+      {
+        id: 'branch-4', side: 'left', category: 'MOVIE', tagLabel: 'BEHAVIORAL PSYCHOLOGY',
+        title: 'Deep Psychology & Ego Traps',
+        stroke: '#4f46e5', badgeBg: '#eef2ff', badgeText: '#4338ca', borderHex: '#c7d2fe', expanded: true,
+        subnodes: [
+          { title: "'Genius or Nothing' Ego Trap", text: "Jim cannot accept being an 'ordinary' success, so his perfectionist ego chooses spectacular ruin over steady discipline." },
+          { title: 'Dopamine Thrill vs. Profit', text: 'Compulsive gamblers crave the adrenaline of risking everything rather than quiet, mechanical execution.' },
+          { title: "The Poison of 'Lucky Wins'", text: 'Winning once after breaking rules reinforces reckless habits that inevitably blow up the account later.' }
+        ]
+      },
+      {
+        id: 'branch-5', side: 'right', category: 'TRADING', tagLabel: 'TRADING PILLAR 1',
+        title: 'Pre-Trade & Setup Discipline',
+        stroke: '#059669', badgeBg: '#ecfdf5', badgeText: '#047857', borderHex: '#a7f3d0', expanded: true,
+        subnodes: [
+          { title: 'Key Levels & Confirmation Only', text: 'Wait patiently at major levels (PDH/PDL, Opening Range) for clear candle-close confirmation; never chase half-formed moves.' },
+          { title: '1 Planned Trade Per Day', text: 'Prioritize quality over quantity; filter out sideways chop and boredom-driven impulse entries.' },
+          { title: 'Process Over P&L Scoreboard', text: 'Judge yourself strictly on following your checklist, never on the outcome of a single trade.' }
+        ]
+      },
+      {
+        id: 'branch-6', side: 'right', category: 'TRADING', tagLabel: 'TRADING PILLAR 2',
+        title: 'Risk & Position Sizing Mastery',
+        stroke: '#0891b2', badgeBg: '#ecfeff', badgeText: '#0e7490', borderHex: '#a5f3fc', expanded: true,
+        subnodes: [
+          { title: 'Strict Fixed Lot Size', text: 'Trade a constant, pre-defined lot size (e.g., 1 fixed lot); never scale up out of anger or euphoria.' },
+          { title: 'System-Placed SL & Target', text: 'Place Stop-Loss and Target orders in the system immediately upon entry; never widen an SL or average down a loser.' },
+          { title: "Frank's 'Position of Strength'", text: 'Protect your capital base first so no single bad day can ever force emotional decisions.' }
+        ]
+      },
+      {
+        id: 'branch-7', side: 'right', category: 'TRADING', tagLabel: 'TRADING PILLAR 3',
+        title: 'Live Execution & Emotional Control',
+        stroke: '#2563eb', badgeBg: '#eff6ff', badgeText: '#1d4ed8', borderHex: '#bfdbfe', expanded: true,
+        subnodes: [
+          { title: 'Make Trading Boring & Mechanical', text: 'If your heartbeat spikes, your size is too big; embrace calm, repetitive, ego-free execution.' },
+          { title: 'Accept SL Without Ego Hurt', text: "A hit Stop-Loss is a normal business expense, not proof that you are 'nothing'." },
+          { title: 'Zero Mid-Trade Interference', text: 'Let either your pre-set Stop-Loss or pre-set Target execute without panic-exiting early or stretching targets.' }
+        ]
+      },
+      {
+        id: 'branch-8', side: 'right', category: 'TRADING', tagLabel: 'TRADING PILLAR 4',
+        title: 'Kill-Switch & Post-Market Routine',
+        stroke: '#0d9488', badgeBg: '#f0fdfa', badgeText: '#0f766e', borderHex: '#99f6e4', expanded: true,
+        subnodes: [
+          { title: 'Hard Walk-Away Kill-Switch', text: 'Shut down the terminal immediately once your daily trade limit or daily loss limit is reached.' },
+          { title: 'Leave Extra Winnings on Table', text: 'Like Jim running from the roulette table, stop trading once your planned daily target is achieved.' },
+          { title: 'Daily Mistake Audit Journal', text: 'Log every rule followed or broken objectively after market hours to eliminate recurring emotional triggers.' }
+        ]
+      }
+    ];
+
+    const viewport = document.getElementById('viewport');
+    const world = document.getElementById('mindmap-world');
+    const connectorsSvg = document.getElementById('connectors');
+    const treeEl = document.getElementById('tree');
+    const rootNodeEl = document.getElementById('root-node');
+    const leftColEl = document.getElementById('leftColumn');
+    const rightColEl = document.getElementById('rightColumn');
+    const btnToggleStickers = document.getElementById('btnToggleStickers');
+    const stickersLabel = document.getElementById('stickersLabel');
+    const btnExpandAll = document.getElementById('btnExpandAll');
+    const btnCollapseAll = document.getElementById('btnCollapseAll');
+    const btnFitView = document.getElementById('btnFitView');
+    const btnZoomOut = document.getElementById('btnZoomOut');
+    const btnZoomIn = document.getElementById('btnZoomIn');
+    const zoomBadge = document.getElementById('zoomBadge');
+    const filterPills = document.querySelectorAll('.filter-pill');
+
+    const MIN_SCALE = 0.25;
+    const MAX_SCALE = 2.2;
+    let scale = 1, panX = 0, panY = 0;
+    let activeFilter = 'ALL';
+    let hasInitialFit = false;
+    let stickersEnabled = true;
+
+    const activePointers = new Map();
+    let isDragging = false, dragStartX = 0, dragStartY = 0, panStartX = 0, panStartY = 0, maxPointerMoveDist = 0;
+    let lastPinchDist = 0, lastPinchMidX = 0, lastPinchMidY = 0;
+
+    function getUnscaledBox(el) {
+      let x = 0, y = 0, curr = el;
+      while (curr && curr !== world) { x += curr.offsetLeft; y += curr.offsetTop; curr = curr.offsetParent; }
+      return { left: x, top: y, width: el.offsetWidth, height: el.offsetHeight, right: x + el.offsetWidth, bottom: y + el.offsetHeight, centerY: y + el.offsetHeight / 2 };
+    }
+
+    function clampPan(nextX, nextY, nextScale) {
+      const vw = viewport.clientWidth || window.innerWidth;
+      const vh = viewport.clientHeight || window.innerHeight;
+      const tw = treeEl.offsetWidth * nextScale;
+      const th = treeEl.offsetHeight * nextScale;
+      const marginX = Math.min(120, vw * 0.28);
+      const marginY = Math.min(120, vh * 0.28);
+      return {
+        x: Math.min(Math.max(nextX, Math.min(marginX, vw - tw - marginX)), Math.max(vw - marginX - tw, marginX)),
+        y: Math.min(Math.max(nextY, Math.min(marginY, vh - th - marginY)), Math.max(vh - marginY - th, marginY))
+      };
+    }
+
+    function applyTransform() {
+      const clamped = clampPan(panX, panY, scale);
+      panX = clamped.x; panY = clamped.y;
+      world.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${scale})`;
+      zoomBadge.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function zoomAt(targetScale, cx, cy) {
+      const clampedScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, targetScale));
+      if (Math.abs(clampedScale - scale) < 0.0005) return;
+      const worldX = (cx - panX) / scale;
+      const worldY = (cy - panY) / scale;
+      scale = clampedScale;
+      panX = cx - worldX * scale;
+      panY = cy - worldY * scale;
+      applyTransform();
+    }
+
+    function fitToViewport() {
+      const vw = viewport.clientWidth || window.innerWidth;
+      const vh = viewport.clientHeight || window.innerHeight;
+      const tw = treeEl.offsetWidth;
+      const th = treeEl.offsetHeight;
+      if (!tw || !th) return;
+      const topBarEl = document.querySelector('header');
+      const topSafe = (topBarEl ? topBarEl.offsetHeight : 64) + 14;
+      const availW = Math.max(200, vw - (vw < 640 ? 24 : 36));
+      const availH = Math.max(200, vh - topSafe - 16);
+      const maxAutoFit = vw >= 1800 ? 1.45 : 1.0;
+      scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Math.min(availW / tw, availH / th, maxAutoFit)));
+      panX = (vw - tw * scale) / 2;
+      panY = topSafe + (availH - th * scale) / 2;
+      applyTransform();
+    }
+
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function drawConnectors() {
+      connectorsSvg.innerHTML = '';
+      connectorsSvg.setAttribute('width', treeEl.offsetWidth);
+      connectorsSvg.setAttribute('height', treeEl.offsetHeight);
+      const rootBox = getUnscaledBox(rootNodeEl);
+
+      MINDMAP_DATA.forEach((branch) => {
+        if (activeFilter !== 'ALL' && branch.category !== activeFilter) return;
+        const branchCard = document.getElementById(`card-${branch.id}`);
+        if (!branchCard) return;
+        const bBox = getUnscaledBox(branchCard);
+        const isLeft = branch.side === 'left';
+        const x1 = isLeft ? rootBox.left : rootBox.right;
+        const y1 = rootBox.centerY;
+        const x2 = isLeft ? bBox.right : bBox.left;
+        const y2 = bBox.centerY;
+        const dx = Math.abs(x2 - x1) * 0.52;
+        const cx1 = isLeft ? x1 - dx : x1 + dx;
+        const cx2 = isLeft ? x2 + dx : x2 - dx;
+
+        connectorsSvg.appendChild(createSvgEl('path', { d: `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`, class: 'connector-path', stroke: branch.stroke, 'stroke-width': '3', 'stroke-opacity': '0.88' }));
+        connectorsSvg.appendChild(createSvgEl('circle', { cx: x1, cy: y1, r: '4', fill: branch.stroke }));
+        connectorsSvg.appendChild(createSvgEl('circle', { cx: x2, cy: y2, r: '4.5', fill: '#ffffff', stroke: branch.stroke, 'stroke-width': '2.5' }));
+
+        if (branch.expanded) {
+          document.querySelectorAll(`[data-parent="${branch.id}"]`).forEach((subEl) => {
+            const sBox = getUnscaledBox(subEl);
+            const sx1 = isLeft ? bBox.left : bBox.right;
+            const sy1 = bBox.centerY;
+            const sx2 = isLeft ? sBox.right : sBox.left;
+            const sy2 = sBox.centerY;
+            const sdx = Math.abs(sx2 - sx1) * 0.52;
+            const scx1 = isLeft ? sx1 - sdx : sx1 + sdx;
+            const scx2 = isLeft ? sx2 + sdx : sx2 - sdx;
+            connectorsSvg.appendChild(createSvgEl('path', { d: `M ${sx1} ${sy1} C ${scx1} ${sy1}, ${scx2} ${sy2}, ${sx2} ${sy2}`, class: 'connector-path', stroke: branch.stroke, 'stroke-width': '2.15', 'stroke-opacity': '0.68' }));
+            connectorsSvg.appendChild(createSvgEl('circle', { cx: sx2, cy: sy2, r: '3.5', fill: branch.stroke }));
+          });
+        }
+      });
+    }
+
+    function createBranchRow(branch) {
+      const isLeft = branch.side === 'left';
+      const rowEl = document.createElement('div');
+      rowEl.className = isLeft ? 'branch-row-left' : 'branch-row-right';
+      const subStackEl = document.createElement('div');
+      subStackEl.className = 'subnodes-stack';
+
+      if (branch.expanded && branch.subnodes.length > 0) {
+        branch.subnodes.forEach((sub, idx) => {
+          const card = document.createElement('div');
+          card.dataset.parent = branch.id;
+          card.className = 'subnode-card bg-white p-3.5 shadow-sm shadow-slate-900/5 border border-slate-200/90';
+          card.style.borderLeftWidth = isLeft ? '1px' : '3.5px';
+          card.style.borderLeftColor = isLeft ? '#e2e8f0' : branch.stroke;
+          card.style.borderRightWidth = isLeft ? '3.5px' : '1px';
+          card.style.borderRightColor = isLeft ? branch.stroke : '#e2e8f0';
+          const miniStickerSvg = SUBNODE_STICKERS[`${branch.id}-${idx}`] || '';
+          const miniTiltClass = idx % 2 === 0 ? 'tilt-neg' : 'tilt-pos';
+          card.innerHTML = `
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="diecut-sticker ${miniTiltClass} w-7 h-7 rounded-[9px]" aria-hidden="true">${miniStickerSvg}</span>
+              <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${branch.stroke};"></span>
+              <h4 class="text-xs font-extrabold tracking-tight" style="color: ${branch.badgeText};">${sub.title}</h4>
+            </div>
+            <p class="text-[11.5px] font-medium text-slate-700 leading-relaxed">${sub.text}</p>
+          `;
+          subStackEl.appendChild(card);
+        });
+      }
+
+      const branchCard = document.createElement('div');
+      branchCard.id = `card-${branch.id}`;
+      branchCard.setAttribute('role', 'button');
+      branchCard.setAttribute('tabindex', '0');
+      branchCard.setAttribute('aria-expanded', String(branch.expanded));
+      branchCard.className = 'branch-card bg-white p-4 shadow-md shadow-slate-900/5 border border-slate-200 cursor-pointer flex items-center justify-between gap-2.5';
+      branchCard.style.borderLeftWidth = isLeft ? '1px' : '5px';
+      branchCard.style.borderLeftColor = isLeft ? '#e2e8f0' : branch.stroke;
+      branchCard.style.borderRightWidth = isLeft ? '5px' : '1px';
+      branchCard.style.borderRightColor = isLeft ? branch.stroke : '#e2e8f0';
+
+      const branchStickerSvg = BRANCH_STICKERS[branch.id] || '';
+      const branchTiltClass = isLeft ? 'tilt-neg' : 'tilt-pos';
+      branchCard.innerHTML = `
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="diecut-sticker ${branchTiltClass} w-11 h-11 rounded-[13px]" aria-hidden="true">${branchStickerSvg}</div>
+          <div class="min-w-0">
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9.5px] font-extrabold uppercase tracking-wider mb-1.5 border" style="background-color: ${branch.badgeBg}; color: ${branch.badgeText}; border-color: ${branch.borderHex};">
+              <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${branch.stroke};"></span>
+              ${branch.tagLabel}
+            </div>
+            <h3 class="text-[14px] font-extrabold text-slate-900 leading-snug">${branch.title}</h3>
+          </div>
+        </div>
+        <span class="w-7 h-7 rounded-[10px] flex items-center justify-center text-sm font-extrabold shrink-0 border transition-colors" style="background-color: ${branch.expanded ? branch.badgeBg : '#f8fafc'}; color: ${branch.badgeText}; border-color: ${branch.borderHex};" aria-hidden="true">${branch.expanded ? '&minus;' : '+'}</span>
+      `;
+
+      branchCard.addEventListener('click', () => {
+        if (maxPointerMoveDist >= 6) return;
+        branch.expanded = !branch.expanded;
+        renderTree();
+      });
+
+      if (isLeft) {
+        if (branch.expanded && branch.subnodes.length > 0) rowEl.appendChild(subStackEl);
+        rowEl.appendChild(branchCard);
+      } else {
+        rowEl.appendChild(branchCard);
+        if (branch.expanded && branch.subnodes.length > 0) rowEl.appendChild(subStackEl);
+      }
+      return rowEl;
+    }
+
+    function renderTree(shouldFitAfter = false) {
+      leftColEl.innerHTML = '';
+      rightColEl.innerHTML = '';
+      const leftBranches = MINDMAP_DATA.filter((b) => b.side === 'left' && (activeFilter === 'ALL' || b.category === activeFilter));
+      const rightBranches = MINDMAP_DATA.filter((b) => b.side === 'right' && (activeFilter === 'ALL' || b.category === activeFilter));
+      leftColEl.style.display = leftBranches.length > 0 ? 'flex' : 'none';
+      rightColEl.style.display = rightBranches.length > 0 ? 'flex' : 'none';
+      leftBranches.forEach((b) => leftColEl.appendChild(createBranchRow(b)));
+      rightBranches.forEach((b) => rightColEl.appendChild(createBranchRow(b)));
+
+      requestAnimationFrame(() => {
+        drawConnectors();
+        if (!hasInitialFit || shouldFitAfter) { hasInitialFit = true; fitToViewport(); }
+        else applyTransform();
+      });
+    }
+
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('header')) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 1) {
+        isDragging = true; maxPointerMoveDist = 0; dragStartX = e.clientX; dragStartY = e.clientY; panStartX = panX; panStartY = panY;
+        viewport.classList.add('is-dragging');
+      } else if (activePointers.size === 2) {
+        isDragging = false; maxPointerMoveDist = 999;
+        const pts = Array.from(activePointers.values());
+        lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        lastPinchMidX = (pts[0].x + pts[1].x) / 2; lastPinchMidY = (pts[0].y + pts[1].y) / 2;
+      }
+    });
+
+    viewport.addEventListener('pointermove', (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 1 && isDragging) {
+        const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
+        maxPointerMoveDist = Math.max(maxPointerMoveDist, Math.hypot(dx, dy));
+        if (maxPointerMoveDist >= 4) { panX = panStartX + dx; panY = panStartY + dy; applyTransform(); }
+      } else if (activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
+        if (lastPinchDist > 0) {
+          panX += midX - lastPinchMidX; panY += midY - lastPinchMidY;
+          zoomAt(scale * (dist / lastPinchDist), midX, midY);
+        }
+        lastPinchDist = dist; lastPinchMidX = midX; lastPinchMidY = midY;
+      }
+    });
+
+    function endPointer(e) {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 0) {
+        isDragging = false; lastPinchDist = 0; viewport.classList.remove('is-dragging');
+        setTimeout(() => { maxPointerMoveDist = 0; }, 50);
+      } else if (activePointers.size === 1) {
+        const rem = Array.from(activePointers.values())[0];
+        isDragging = true; dragStartX = rem.x; dragStartY = rem.y; panStartX = panX; panStartY = panY;
+      }
+    }
+    viewport.addEventListener('pointerup', endPointer);
+    viewport.addEventListener('pointercancel', endPointer);
+    viewport.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(scale * (e.deltaY < 0 ? 1.12 : 0.89), e.clientX, e.clientY); }, { passive: false });
+
+    btnToggleStickers.addEventListener('click', () => {
+      stickersEnabled = !stickersEnabled;
+      document.body.classList.toggle('stickers-hidden', !stickersEnabled);
+      stickersLabel.textContent = stickersEnabled ? 'Stickers: On' : 'Stickers: Off';
+      btnToggleStickers.className = stickersEnabled
+        ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[10px] bg-amber-50 hover:bg-amber-100/90 text-amber-900 border border-amber-200 text-[11px] font-bold transition cursor-pointer'
+        : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[10px] bg-slate-100 hover:bg-slate-200/80 text-slate-600 border border-slate-200 text-[11px] font-bold transition cursor-pointer';
+      requestAnimationFrame(drawConnectors);
+    });
+
+    btnExpandAll.addEventListener('click', () => { MINDMAP_DATA.forEach((b) => { b.expanded = true; }); renderTree(false); });
+    btnCollapseAll.addEventListener('click', () => { MINDMAP_DATA.forEach((b) => { b.expanded = false; }); renderTree(false); });
+    btnFitView.addEventListener('click', fitToViewport);
+    btnZoomIn.addEventListener('click', () => zoomAt(scale * 1.2, viewport.clientWidth / 2, viewport.clientHeight / 2));
+    btnZoomOut.addEventListener('click', () => zoomAt(scale * 0.82, viewport.clientWidth / 2, viewport.clientHeight / 2));
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeFilter = pill.dataset.filter;
+        MINDMAP_DATA.forEach((b) => { b.expanded = true; });
+        filterPills.forEach((btn) => {
+          const sel = btn.dataset.filter === activeFilter;
+          btn.className = sel
+            ? (activeFilter === 'MOVIE' ? 'filter-pill px-2.5 py-1 rounded-[9px] text-[11px] font-bold transition cursor-pointer bg-amber-600 text-white shadow-xs'
+              : activeFilter === 'TRADING' ? 'filter-pill px-2.5 py-1 rounded-[9px] text-[11px] font-bold transition cursor-pointer bg-emerald-600 text-white shadow-xs'
+              : 'filter-pill px-2.5 py-1 rounded-[9px] text-[11px] font-bold transition cursor-pointer bg-slate-900 text-white shadow-xs')
+            : 'filter-pill px-2.5 py-1 rounded-[9px] text-[11px] font-semibold transition cursor-pointer text-slate-700 hover:bg-slate-200/70';
+        });
+        renderTree(true);
+      });
+    });
+
+    window.addEventListener('resize', () => { drawConnectors(); fitToViewport(); });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => drawConnectors()).observe(treeEl);
+    }
+    renderTree(true);
+  </script>
+</body>
+</html>
+  </template>
+
+  <!-- ========================================================================= -->
+  <!-- ISOLATED EMBEDDED TEMPLATE 2: DAILY MARKET ROUTINE STICKER MIND MAP       -->
+  <!-- ========================================================================= -->
+  <template id="tpl-daily-routine">
+<!DOCTYPE html>
+<html lang="en" data-theme="studio">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Market Routine — Interactive Trading Mind Map</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+    html, body { height: 100%; margin: 0; overflow: hidden; background: #fdfbf7; color: #0f172a; }
+    #viewport { position: relative; width: 100%; height: 100%; overflow: hidden; cursor: grab; touch-action: none; background-color: #fdfbf7; background-image: radial-gradient(#d6d3cb 1.25px, transparent 1.25px); background-size: 24px 24px; }
+    #viewport.panning { cursor: grabbing; user-select: none; }
+    .mm-card { background: #fff; border: 1.5px solid #e7e5e4; box-shadow: 0 6px 18px -6px rgba(28,25,23,.08); border-radius: 16px; transition: transform .18s ease, box-shadow .18s ease; }
+    .mm-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -8px rgba(28,25,23,.14); }
+    .mm-root-card { background: linear-gradient(145deg, #fff 0%, #f8f7ff 100%); border: 2.5px solid #6366f1; box-shadow: 0 14px 32px -10px rgba(79,70,229,.22); border-radius: 22px; }
+    .mm-branch { display: flex; flex-direction: row; align-items: center; position: relative; }
+    .mm-children { display: flex; flex-direction: column; justify-content: center; gap: 12px; margin-left: 60px; position: relative; }
+    .mm-children-root { gap: 22px; margin-left: 80px; }
+    .mm-node { position: relative; z-index: 2; }
+    .die-cut-sticker { position: absolute; z-index: 10; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; border: 2px solid #fff; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 4px 10px rgba(15,23,42,.16); }
+    #connectorsSvg { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; z-index: 1; }
+    .connector-path { fill: none; stroke-width: 2.5px; stroke-linecap: round; }
+  </style>
+</head>
+<body class="select-none">
+  <header class="fixed top-2.5 left-2.5 right-2.5 z-40 pointer-events-none flex justify-center">
+    <div class="pointer-events-auto w-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg rounded-2xl px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center font-extrabold text-xs">7S</div>
+        <div>
+          <h1 class="text-xs sm:text-sm font-extrabold text-slate-900">Daily Market Routine</h1>
+          <p class="text-[10px] font-semibold text-slate-500">7-Stage Pre-Market, Execution &amp; Post-Market Checklist</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
+        <div class="w-16 h-2 bg-slate-200 rounded-full overflow-hidden"><div id="progBar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div></div>
+        <span id="progTxt" class="text-[11px] font-extrabold text-slate-700">0/28</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btnExpand" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 text-[11px] font-bold cursor-pointer">Expand All</button>
+        <button id="btnCollapse" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer">Collapse</button>
+        <button id="btnReset" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold cursor-pointer">Reset</button>
+        <button id="btnFit" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-bold cursor-pointer">Fit</button>
+      </div>
+    </div>
+  </header>
+  <main id="viewport">
+    <div id="canvasStage" class="absolute top-0 left-0 origin-top-left">
+      <svg id="connectorsSvg"></svg>
+      <div id="mindMapRoot" class="inline-block p-10"></div>
+    </div>
+  </main>
+  <script>
+    const DATA = {
+      id: 'root', title: 'DAILY MARKET ROUTINE', subtitle: 'Sensex / Any Instrument • Process Over Outcome',
+      children: [
+        { id: 's1', stage: 'STAGE 1', title: 'NIGHT BEFORE', time: '20–30 min', accent: '#6366f1', line: '#a5b4fc', sticker: '🌙 HOMEWORK', children: [
+          { id: 's1_1', title: 'HTF Chart: 1D + 4H Structure (HH/HL or LH/LL)' },
+          { id: 's1_2', title: 'Mark Key Levels: PDH/PDL, PWH/PWL, Demand/Supply' },
+          { id: 's1_3', title: 'Check Economic News Calendar & Write 3 Scenarios' }
+        ]},
+        { id: 's2', stage: 'STAGE 2', title: 'PRE-MARKET', time: '9:00–9:15', accent: '#f59e0b', line: '#fcd34d', sticker: '✈️ PRE-FLIGHT', children: [
+          { id: 's2_1', title: 'GIFT Nifty, Overnight Global Cues & US Close' },
+          { id: 's2_2', title: 'Re-confirm Key Levels & Note Opening Gap' }
+        ]},
+        { id: 's3', stage: 'STAGE 3', title: 'OPENING RANGE', time: '9:15–9:30', accent: '#f43f5e', line: '#fda4af', sticker: '🚫 NO TRADE 15m', children: [
+          { id: 's3_1', title: 'FIRST 15 MIN = NO TRADE (Strict Rule)' },
+          { id: 's3_2', title: 'Mark Opening Range High/Low & Observe Fake Moves' }
+        ]},
+        { id: 's4', stage: 'STAGE 4', title: 'BIAS DECISION', time: '9:30+', accent: '#0ea5e9', line: '#7dd3fc', sticker: '🧭 BULL vs BEAR', children: [
+          { id: 's4_1', title: 'Price > Median → Long Bias | Price < Median → Short Bias' },
+          { id: 's4_2', title: 'Inside Range → NO TRADE (Sit on Hands)' }
+        ]},
+        { id: 's5', stage: 'STAGE 5', title: 'SETUP CHECK', time: 'Pre-Entry', accent: '#10b981', line: '#6ee7b7', sticker: '🎯 SNIPER', children: [
+          { id: 's5_1', title: 'HTF Trend Aligned + BOS/CHoCH Body Close Confirmed' },
+          { id: 's5_2', title: 'Clean Retest Hold + Risk-Reward ≥ 1:2' }
+        ]},
+        { id: 's6', stage: 'STAGE 6', title: 'EXECUTION', time: 'Discipline', accent: '#9333ea', line: '#d8b4fe', sticker: '🛑 KILL SWITCH', children: [
+          { id: 's6_1', title: 'Hard SL & Target Placed Immediately Upon Entry' },
+          { id: 's6_2', title: 'Max 2–3 Trades/Day | Max Daily Loss = STOP' }
+        ]},
+        { id: 's7', stage: 'STAGE 7', title: 'POST-MARKET', time: '10 min', accent: '#14b8a6', line: '#5eead4', sticker: '📸 A+ JOURNAL', children: [
+          { id: 's7_1', title: 'Save Chart Screenshot & Grade Setup (A / B / C)' },
+          { id: 's7_2', title: 'Log Rule Adherence (Yes/No) & Tomorrow Focus' }
+        ]}
+      ]
+    };
+    const checked = new Set(JSON.parse(localStorage.getItem('dmr_embed_v1') || '[]'));
+    const expanded = new Set(['root', 's1', 's3', 's4', 's6']);
+    let scale = 1, panX = 0, panY = 0;
+
+    function countLeaves(n) {
+      if (!n.children || !n.children.length) return { t: 1, d: checked.has(n.id) ? 1 : 0 };
+      return n.children.reduce((a, c) => { const r = countLeaves(c); a.t += r.t; a.d += r.d; return a; }, { t: 0, d: 0 });
+    }
+
+    function renderNode(node, depth = 0) {
+      const wrap = document.createElement('div');
+      wrap.className = 'mm-branch';
+      const card = document.createElement('div');
+      card.dataset.nid = node.id;
+      const hasKids = node.children && node.children.length > 0;
+      const isExp = expanded.has(node.id);
+
+      if (depth === 0) {
+        const st = countLeaves(node);
+        const pct = st.t ? Math.round((st.d / st.t) * 100) : 0;
+        card.className = 'mm-node mm-root-card p-5 w-[290px] cursor-pointer';
+        card.innerHTML = `<span class="die-cut-sticker" style="top:-12px;left:16px;background:#4f46e5;color:#fff;">📊 PROCESS FIRST</span>
+          <div class="text-sm font-extrabold text-slate-900">${node.title}</div>
+          <div class="text-[11px] text-slate-500 mt-1">${node.subtitle}</div>
+          <div class="mt-3 pt-2 border-t border-slate-100 flex justify-between items-center text-[11px] font-bold text-indigo-700">
+            <span>${st.d}/${st.t} completed (${pct}%)</span><span>${isExp ? '−' : '+'}</span>
+          </div>`;
+        card.onclick = () => { isExp ? expanded.delete(node.id) : expanded.add(node.id); render(); };
+      } else if (depth === 1) {
+        const st = countLeaves(node);
+        card.className = 'mm-node mm-card p-3.5 w-[285px] cursor-pointer';
+        card.innerHTML = `<span class="die-cut-sticker" style="top:-12px;right:12px;background:${node.accent};color:#fff;">${node.sticker}</span>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:${node.accent}">${node.stage} • ${node.time}</div>
+          <div class="text-xs font-extrabold text-slate-900 mt-0.5">${node.title}</div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex justify-between text-[10px] font-bold text-slate-500">
+            <span>${st.d}/${st.t} done</span><span>${isExp ? '−' : '+'}</span>
+          </div>`;
+        card.onclick = () => { isExp ? expanded.delete(node.id) : expanded.add(node.id); render(); };
+      } else {
+        const done = checked.has(node.id);
+        card.className = `mm-node mm-card px-3.5 py-2.5 w-[330px] cursor-pointer flex items-center gap-2.5 ${done ? '!bg-emerald-50 !border-emerald-300' : ''}`;
+        card.innerHTML = `<span class="w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold shrink-0 ${done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white text-transparent'}">✓</span>
+          <span class="text-xs font-semibold ${done ? 'line-through text-slate-400' : 'text-slate-800'}">${node.title}</span>`;
+        card.onclick = () => {
+          done ? checked.delete(node.id) : checked.add(node.id);
+          localStorage.setItem('dmr_embed_v1', JSON.stringify([...checked]));
+          render();
+        };
+      }
+      wrap.appendChild(card);
+
+      if (hasKids && isExp) {
+        const kidsDiv = document.createElement('div');
+        kidsDiv.className = `mm-children ${depth === 0 ? 'mm-children-root' : ''}`;
+        node.children.forEach((c) => kidsDiv.appendChild(renderNode(c, depth + 1)));
+        wrap.appendChild(kidsDiv);
+      }
+      return wrap;
+    }
+
+    function drawLines() {
+      const svg = document.getElementById('connectorsSvg');
+      const stage = document.getElementById('canvasStage');
+      const sRect = stage.getBoundingClientRect();
+      svg.setAttribute('width', stage.offsetWidth);
+      svg.setAttribute('height', stage.offsetHeight);
+      svg.innerHTML = '';
+
+      function link(node) {
+        if (!node.children || !expanded.has(node.id)) return;
+        const pEl = stage.querySelector(`[data-nid="${node.id}"]`);
+        if (!pEl) return;
+        const pr = pEl.getBoundingClientRect();
+        const x1 = (pr.right - sRect.left) / scale;
+        const y1 = (pr.top + pr.height / 2 - sRect.top) / scale;
+        node.children.forEach((c) => {
+          const cEl = stage.querySelector(`[data-nid="${c.id}"]`);
+          if (!cEl) return;
+          const cr = cEl.getBoundingClientRect();
+          const x2 = (cr.left - sRect.left) / scale;
+          const y2 = (cr.top + cr.height / 2 - sRect.top) / scale;
+          const dx = Math.max(24, (x2 - x1) * 0.5);
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+          path.setAttribute('class', 'connector-path');
+          path.setAttribute('stroke', c.line || node.line || '#94a3b8');
+          svg.appendChild(path);
+          link(c);
+        });
+      }
+      link(DATA);
+    }
+
+    function applyT() {
+      document.getElementById('canvasStage').style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    }
+
+    function fit() {
+      const vp = document.getElementById('viewport');
+      const rt = document.getElementById('mindMapRoot');
+      if (!rt.offsetWidth) return;
+      const maxAutoFit = vp.clientWidth >= 1800 ? 1.65 : 1.0;
+      scale = Math.min((vp.clientWidth - 28) / rt.offsetWidth, (vp.clientHeight - 76) / rt.offsetHeight, maxAutoFit);
+      scale = Math.max(0.35, scale);
+      panX = (vp.clientWidth - rt.offsetWidth * scale) / 2;
+      panY = 60 + (vp.clientHeight - 72 - rt.offsetHeight * scale) / 2;
+      applyT();
+    }
+
+    function render(doFit = false) {
+      const root = document.getElementById('mindMapRoot');
+      root.innerHTML = '';
+      root.appendChild(renderNode(DATA, 0));
+      const st = countLeaves(DATA);
+      document.getElementById('progTxt').textContent = `${st.d}/${st.t}`;
+      document.getElementById('progBar').style.width = `${st.t ? Math.round((st.d / st.t) * 100) : 0}%`;
+      requestAnimationFrame(() => { drawLines(); if (doFit) fit(); });
+    }
+
+    const vp = document.getElementById('viewport');
+    let drag = false, sx = 0, sy = 0, px = 0, py = 0;
+    vp.addEventListener('pointerdown', (e) => { if (e.target.closest('.mm-node')) return; drag = true; sx = e.clientX; sy = e.clientY; px = panX; py = panY; });
+    window.addEventListener('pointermove', (e) => { if (!drag) return; panX = px + (e.clientX - sx); panY = py + (e.clientY - sy); applyT(); });
+    window.addEventListener('pointerup', () => { drag = false; });
+    vp.addEventListener('wheel', (e) => { e.preventDefault(); scale = Math.min(1.8, Math.max(0.35, scale * (e.deltaY < 0 ? 1.1 : 0.9))); applyT(); }, { passive: false });
+
+    document.getElementById('btnExpand').onclick = () => { DATA.children.forEach((c) => expanded.add(c.id)); expanded.add('root'); render(true); };
+    document.getElementById('btnCollapse').onclick = () => { expanded.clear(); expanded.add('root'); render(true); };
+    document.getElementById('btnReset').onclick = () => { checked.clear(); localStorage.removeItem('dmr_embed_v1'); render(); };
+    document.getElementById('btnFit').onclick = fit;
+    window.addEventListener('resize', drawLines);
+    render(true);
+  </script>
+</body>
+</html>
+  </template>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN PAGE CONTROLLER SCRIPT                                               -->
+  <!-- ========================================================================= -->
+  <script>
+    const LEARNINGS_KEY = 'trading_journal_v1_learnings';
+    let customLearnings = [];
+    let activeSectionFilter = 'all';
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDisplayDate(isoDate) {
+      const s = String(isoDate || '').trim();
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+      return s || '—';
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colors = type === 'error' ? 'bg-rose-600 text-white' : 'bg-[#14532D] text-white';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl text-xs font-medium shadow-lg transition-opacity duration-300 ${colors}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function buildHeadingFilters() {
+      const bar = document.getElementById('headingFilterBar');
+      if (!bar) return;
+
+      const sections = Array.from(document.querySelectorAll('main > section[data-lsection]'));
+      const activeCls = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#14532D] text-white shadow-xs transition cursor-pointer inline-flex items-center gap-1.5';
+      const idleCls = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50/70 hover:border-emerald-300 hover:text-[#14532D] transition cursor-pointer inline-flex items-center gap-1.5';
+
+      const pills = [
+        `<button type="button" data-sec-filter="all" class="${activeSectionFilter === 'all' ? activeCls : idleCls}">
+          <span>All Topics</span>
+          <span class="px-1.5 py-0.2 rounded-full text-[10px] ${activeSectionFilter === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'} tabular-nums">${sections.length}</span>
+        </button>`
+      ];
+
+      sections.forEach((sec) => {
+        const key = sec.dataset.lsection;
+        const h3 = sec.querySelector('h3');
+        const label = sec.dataset.filterLabel || (h3 ? h3.textContent.trim() : key);
+        const isSel = activeSectionFilter === key;
+        const countBadge = key === 'custom-notes'
+          ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] ${isSel ? 'bg-white/20 text-white' : 'bg-emerald-50 text-[#14532D]'} tabular-nums">${customLearnings.length}</span>`
+          : '';
+
+        pills.push(
+          `<button type="button" data-sec-filter="${escapeHtml(key)}" class="${isSel ? activeCls : idleCls}">
+            <span>${escapeHtml(label)}</span>
+            ${countBadge}
+          </button>`
+        );
+      });
+
+      bar.innerHTML = pills.join('');
+    }
+
+    function applySectionFilter(secKey, scrollTop = true) {
+      activeSectionFilter = secKey || 'all';
+      document.querySelectorAll('main > section[data-lsection]').forEach((sec) => {
+        const visible = activeSectionFilter === 'all' || sec.dataset.lsection === activeSectionFilter;
+        sec.classList.toggle('hidden', !visible);
+      });
+      buildHeadingFilters();
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    document.getElementById('headingFilterBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-sec-filter]');
+      if (!btn) return;
+      applySectionFilter(btn.dataset.secFilter, true);
+    });
+
+    function loadLearnings() {
+      try {
+        const raw = localStorage.getItem(LEARNINGS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) customLearnings = parsed;
+        }
+      } catch (e) {
+        customLearnings = [];
+      }
+    }
+
+    function saveLearnings() {
+      try {
+        localStorage.setItem(LEARNINGS_KEY, JSON.stringify(customLearnings));
+      } catch (e) {
+        // Ignore storage errors in sandboxed contexts
+      }
+    }
+
+    function renderLearnings() {
+      const grid = document.getElementById('customLearningsGrid');
+      const searchEl = document.getElementById('notesSearchInput');
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+      const filtered = q
+        ? customLearnings.filter((item) =>
+            `${item.title} ${item.category} ${item.body}`.toLowerCase().includes(q)
+          )
+        : customLearnings;
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 xl:col-span-3 bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+            <p class="text-sm font-semibold text-slate-700">${q ? 'No saved notes match your search' : 'No custom notes added yet'}</p>
+            <p class="text-xs text-slate-500 mt-1">Click <strong>Add Learning / Theory</strong> in the top bar to save new concepts, mind maps, or post-market takeaways.</p>
+          </div>`;
+        buildHeadingFilters();
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => `
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#14532D] text-[11px] font-semibold">${escapeHtml(item.category || 'Note')}</span>
+              <span class="text-[11px] text-slate-400 tabular-nums">${escapeHtml(formatDisplayDate(item.date))}</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">${escapeHtml(item.title)}</h4>
+            <p class="text-xs text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(item.body)}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div>
+              ${item.link ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:underline">Open Link ↗</a>` : ''}
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" data-laction="edit" data-id="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">Edit</button>
+              <button type="button" data-laction="delete" data-id="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-rose-600 hover:bg-rose-50 transition cursor-pointer">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      buildHeadingFilters();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function openLearningModal(note = null) {
+      const form = document.getElementById('learningForm');
+      form.reset();
+      if (note) {
+        document.getElementById('learningModalTitle').textContent = 'Edit Learning / Theory';
+        document.getElementById('editLearningId').value = note.id;
+        document.getElementById('lTitle').value = note.title;
+        document.getElementById('lCategory').value = note.category || 'Psychology';
+        document.getElementById('lDate').value = note.date;
+        document.getElementById('lLink').value = note.link || '';
+        document.getElementById('lBody').value = note.body;
+      } else {
+        document.getElementById('learningModalTitle').textContent = 'Add Learning / Theory';
+        document.getElementById('editLearningId').value = '';
+        document.getElementById('lDate').value = new Date().toISOString().slice(0, 10);
+      }
+      document.getElementById('learningModal').classList.remove('hidden');
+    }
+
+    function closeLearningModal() {
+      document.getElementById('learningModal').classList.add('hidden');
+    }
+
+    document.getElementById('openAddLearningBtn').addEventListener('click', () => openLearningModal(null));
+    document.getElementById('inlineAddLearningBtn').addEventListener('click', () => openLearningModal(null));
+    document.getElementById('closeLearningModalBtn').addEventListener('click', closeLearningModal);
+    document.getElementById('cancelLearningModalBtn').addEventListener('click', closeLearningModal);
+    document.getElementById('learningModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeLearningModal();
+    });
+
+    document.getElementById('learningForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editLearningId').value;
+      const note = {
+        id: id || `l_${Date.now()}`,
+        title: document.getElementById('lTitle').value.trim(),
+        category: document.getElementById('lCategory').value,
+        date: document.getElementById('lDate').value,
+        link: document.getElementById('lLink').value.trim(),
+        body: document.getElementById('lBody').value.trim()
+      };
+      if (id) {
+        customLearnings = customLearnings.map((n) => (n.id === id ? note : n));
+        showToast('Learning note updated.');
+      } else {
+        customLearnings.unshift(note);
+        showToast('Learning note saved.');
+      }
+      saveLearnings();
+      closeLearningModal();
+      renderLearnings();
+      if (activeSectionFilter !== 'all' && activeSectionFilter !== 'custom-notes') {
+        applySectionFilter('custom-notes', true);
+      }
+    });
+
+    document.getElementById('customLearningsGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-laction]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      if (btn.dataset.laction === 'edit') {
+        const found = customLearnings.find((n) => n.id === id);
+        if (found) openLearningModal(found);
+      } else if (btn.dataset.laction === 'delete') {
+        customLearnings = customLearnings.filter((n) => n.id !== id);
+        saveLearnings();
+        renderLearnings();
+        showToast('Learning note deleted.');
+      }
+    });
+
+    document.getElementById('notesSearchInput').addEventListener('input', renderLearnings);
+
+    document.getElementById('topExportNotesBtn').addEventListener('click', () => {
+      if (!customLearnings.length) {
+        showToast('No custom notes to export yet.', 'error');
+        return;
+      }
+      const blob = new Blob([JSON.stringify(customLearnings, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `learnings_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${customLearnings.length} saved note(s).`);
+    });
+
+    document.querySelectorAll('.embed-fs-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = document.getElementById(btn.dataset.embedFs);
+        if (!card) return;
+        const isFs = card.classList.toggle('fixed');
+        card.classList.toggle('inset-3', isFs);
+        card.classList.toggle('z-50', isFs);
+        card.classList.toggle('shadow-2xl', isFs);
+        const iframe = card.querySelector('iframe');
+        if (iframe) {
+          iframe.style.height = isFs
+            ? 'calc(100vh - 96px)'
+            : (iframe.id === 'gamblerEmbedFrame' ? 'clamp(640px, 83vh, 1180px)' : 'clamp(620px, 82vh, 1160px)');
+        }
+        const labelSpan = btn.querySelector('span');
+        if (labelSpan) labelSpan.textContent = isFs ? 'Exit Fullscreen' : 'Fullscreen';
+      });
+    });
+
+    function hydrateEmbeddedModules() {
+      try {
+        const gamblerTpl = document.getElementById('tpl-gambler-mindmap');
+        const gamblerFrame = document.getElementById('gamblerEmbedFrame');
+        if (gamblerTpl && gamblerFrame && !gamblerFrame.srcdoc) {
+          gamblerFrame.srcdoc = (gamblerTpl.innerHTML || gamblerTpl.textContent || '').trim();
+        }
+
+        const routineTpl = document.getElementById('tpl-daily-routine');
+        const routineFrame = document.getElementById('routineEmbedFrame');
+        if (routineTpl && routineFrame && !routineFrame.srcdoc) {
+          routineFrame.srcdoc = (routineTpl.innerHTML || routineTpl.textContent || '').trim();
+        }
+      } catch (err) {
+        console.error('Failed to hydrate embedded mind maps:', err);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLearnings();
+      buildHeadingFilters();
+      renderLearnings();
+      hydrateEmbeddedModules();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
